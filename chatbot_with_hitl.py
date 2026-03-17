@@ -10,6 +10,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_core.tools import tool
 from langgraph.types import interrupt, Command
 from dotenv import load_dotenv
+import os
 import requests
 
 load_dotenv()
@@ -17,7 +18,7 @@ load_dotenv()
 # -------------------
 # 1. LLM
 # -------------------
-llm = ChatOpenAI()
+llm = ChatOpenAI(model='deepseek-chat', base_url='https://api.deepseek.com/v1', api_key=os.getenv('DEEPSEEK_API_KEY'))
 
 # -------------------
 # 2. Tools

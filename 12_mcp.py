@@ -1,5 +1,6 @@
 from langgraph.graph import StateGraph, START
 from dotenv import load_dotenv
+import os
 from langchain_openai import ChatOpenAI
 from langchain_community.tools import DuckDuckGoSearchRun
 from typing import TypedDict,Annotated
@@ -12,7 +13,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 load_dotenv()  # Load environment variables from .env file
 
-llm = ChatOpenAI(model="gpt-5")
+llm = ChatOpenAI(model='deepseek-chat', base_url='https://api.deepseek.com/v1', api_key=os.getenv('DEEPSEEK_API_KEY'))
 
 # MCP client for local FastMCP server
 client = MultiServerMCPClient(
